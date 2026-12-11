@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadros de Medição · Checklist de montagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{
+  --bg:#e4e7e9; --card:#f6f7f8; --ink:#1d252c; --muted:#5d6b76; --line:#c9cfd4;
+  --steel:#26303a; --on:#17a06b; --on-d:#0f7a50; --amber:#f2b300; --danger:#c2402d;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+h1,h2,h3,.brand{font-family:'Barlow Semi Condensed','Barlow',sans-serif;font-weight:700;letter-spacing:.2px;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* topo */
+header.top{background:var(--steel);color:#fff;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.brand{font-size:21px;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:22px;background:var(--amber);border-radius:3px;display:inline-block;box-shadow:inset 0 -9px 0 rgba(0,0,0,.22)}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{background:none;border:0;color:#c3ccd3;padding:8px 12px;border-radius:8px;font-weight:600}
+nav button:hover{color:#fff;background:#ffffff14}
+nav button.on{color:var(--steel);background:var(--amber)}
+.user{font-size:13px;color:#aab5be;display:flex;gap:10px;align-items:center}
+.user button{background:none;border:1px solid #ffffff40;color:#fff;border-radius:8px;padding:5px 10px}
+
+main{padding:24px 0 80px}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+.bar h2{font-size:28px}
+.btn{background:var(--steel);color:#fff;border:0;border-radius:var(--r);padding:10px 16px;font-weight:600}
+.btn:hover{background:#18202a}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.alt:hover{border-color:var(--ink)}
+.btn.del{background:transparent;color:var(--danger);border:1.5px solid #e2b7b0}
+.btn.sm{padding:5px 10px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.muted{color:var(--muted)}
+input[type=text],input[type=search],input[type=number],input[type=date],input[type=email],input[type=password],select,textarea{
+  width:100%;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{min-height:84px;resize:vertical}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+label.f>*:last-child{margin-top:5px;color:var(--ink);font-weight:400}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.fields .wide{grid-column:1/-1}
+
+/* lista de quadros */
+.qcard{display:block;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:border-color .15s, transform .15s}
+.qcard:hover{border-color:var(--steel);transform:translateY(-2px)}
+.qcard h3{font-size:21px}
+.qcard .meta{font-size:14px;color:var(--muted);margin:2px 0 12px}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:#fff0c2;color:#7a5a00}
+.pill.ok{background:#d3f1e3;color:var(--on-d)}
+.prog{height:9px;background:#d9dee2;border-radius:9px;overflow:hidden}
+.prog>span{display:block;height:100%;background:var(--on);transition:width .35s}
+
+/* checklist: cada item é um disjuntor */
+.cat{margin-top:22px}
+.cat h3{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--steel);padding-bottom:6px;margin-bottom:8px}
+.cat h3 small{font-family:'Barlow';font-weight:500;color:var(--muted);font-size:14px}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px;margin-bottom:7px;transition:background .2s,border-color .2s}
+.item:hover{border-color:var(--steel)}
+.item .sw{flex:none;width:30px;height:46px;border-radius:7px;background:#b9c1c8;position:relative;box-shadow:inset 0 2px 5px #0003;transition:background .2s}
+.item .sw::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:19px;border-radius:5px;background:#fafbfc;box-shadow:0 2px 3px #0004;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.item.done{background:#e6f5ed;border-color:#9bd6b9}
+.item.done .sw{background:var(--on)}
+.item.done .sw::after{transform:translateY(19px)}
+.item .t{flex:1;font-weight:500}
+.item.done .t{color:#41564b}
+.item .when{font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+
+/* arquivos */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.file{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.file img{display:block;width:100%;height:120px;object-fit:cover;cursor:zoom-in}
+.file .pdf{height:120px;display:grid;place-items:center;background:#f3e3e0;color:var(--danger);font-family:'Barlow Semi Condensed';font-weight:700;font-size:30px;cursor:pointer}
+.file .cap{font-size:12.5px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .x{position:absolute;top:6px;right:6px;border:0;background:#000b;color:#fff;border-radius:6px;width:26px;height:26px;line-height:1}
+.drop{display:flex;gap:10px;flex-wrap:wrap}
+.drop label{cursor:pointer}
+.drop input{display:none}
+.lb{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:50;cursor:zoom-out;padding:20px}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+
+/* equipe */
+.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .n{flex:1}
+.row.off .n{color:var(--muted);text-decoration:line-through}
+.add{display:flex;gap:8px;margin-bottom:10px}
+
+/* login */
+.login{max-width:380px;margin:12vh auto 0}
+.login h1{font-size:34px;margin-bottom:4px}
+.err{color:var(--danger);font-size:14px;min-height:20px;margin:8px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--steel);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:var(--danger)}
+.sticky-prog{position:sticky;top:58px;z-index:10;background:var(--bg);padding:10px 0}
+.sticky-prog .line{display:flex;align-items:center;gap:12px}
+.sticky-prog b{font-family:'Barlow Semi Condensed';font-size:22px;min-width:52px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ====== CONFIGURAÇÃO: cole aqui os dados do seu projeto Supabase ====== */
+const SUPABASE_URL = 'https://pwfcsxidylyhxzvzekky.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_jev2-LkwhwIQ6bKS2uq5jQ_7DorhoLH';
+/* ====================================================================== */
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = $('#app');
+let user = null, tab = 'quadros', equipe = {montadores: [], responsaveis: []};
+
+function toast(msg, bad) {
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : '');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', 1600);
+}
+const fmtData = d => d ? new Date(d).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
+const fmtDia = d => d ? new Date(d + 'T00:00').toLocaleDateString('pt-BR') : '';
+
+/* ---------- início / login ---------- */
+async function init() {
+  const { data: { session } } = await sb.auth.getSession();
+  user = session?.user || null;
+  sb.auth.onAuthStateChange((ev, s) => { if (ev === 'SIGNED_OUT') { user = null; renderLogin(); } });
+  user ? shell() : renderLogin();
+}
+
+function renderLogin() {
+  app.innerHTML = `
+  <div class="wrap"><form class="login card" id="lf">
+    <h1>Quadros de Medição</h1>
+    <p class="muted" style="margin-top:0">Entre para registrar e consultar a montagem.</p>
+    <label class="f">Usuário (e-mail)<input type="email" id="em" required autocomplete="username"></label><br>
+    <label class="f">Senha<input type="password" id="pw" required autocomplete="current-password"></label>
+    <div class="err" id="er"></div>
+    <button class="btn" style="width:100%">Entrar</button>
+  </form></div>`;
+  $('#lf').onsubmit = async e => {
+    e.preventDefault();
+    const { data, error } = await sb.auth.signInWithPassword({ email: $('#em').value.trim(), password: $('#pw').value });
+    if (error) { $('#er').textContent = 'Usuário ou senha incorretos.'; return; }
+    user = data.user; shell();
+  };
+}
+
+function shell() {
+  app.innerHTML = `
+  <header class="top"><div class="wrap">
+    <div class="brand"><i></i>Quadros</div>
+    <nav>
+      <button data-t="quadros">Quadros</button>
+      <button data-t="novo">Novo quadro</button>
+      <button data-t="equipe">Equipe</button>
+      <button data-t="modelo">Checklist padrão</button>
+    </nav>
+    <div class="user">${esc(user.email)} <button id="out">Sair</button></div>
+  </div></header>
+  <main><div class="wrap" id="view"></div></main>`;
+  $$('nav button').forEach(b => b.onclick = () => go(b.dataset.t));
+  $('#out').onclick = () => sb.auth.signOut();
+  go(tab);
+}
+
+function go(t, arg) {
+  tab = t;
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === (t === 'detalhe' ? 'quadros' : t)));
+  window.scrollTo(0, 0);
+  ({ quadros: vQuadros, novo: vNovo, equipe: vEquipe, modelo: vModelo, detalhe: vDetalhe })[t](arg);
+}
+
+async function loadEquipe() {
+  const [m, r] = await Promise.all([
+    sb.from('montadores').select('*').order('nome'),
+    sb.from('responsaveis').select('*').order('nome')
+  ]);
+  equipe = { montadores: m.data || [], responsaveis: r.data || [] };
+}
+const opts = (list, sel) => '<option value="">— selecionar —</option>' +
+  list.filter(x => x.ativo || x.id === sel).map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.nome)}</option>`).join('');
+
+/* ---------- lista de quadros ---------- */
+async function vQuadros() {
+  const v = $('#view');
+  v.innerHTML = `<div class="bar"><h2>Quadros</h2><button class="btn" onclick="go('novo')">+ Novo quadro</button></div>
+    <input type="search" id="q" placeholder="Buscar por identificação, cliente ou obra" style="margin-bottom:16px"><div id="lista" class="grid g2"><p class="muted">Carregando…</p></div>`;
+  const { data, error } = await sb.from('quadros')
+    .select('*, montador:montadores(nome), responsavel:responsaveis(nome), quadro_itens(feito)')
+    .order('criado_em', { ascending: false });
+  if (error) { $('#lista').innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
+  const draw = () => {
+    const f = $('#q').value.toLowerCase();
+    const rows = data.filter(q => [q.identificacao, q.cliente, q.obra].join(' ').toLowerCase().includes(f));
+    $('#lista').innerHTML = rows.length ? rows.map(q => {
+      const tot = q.quadro_itens.length, ok = q.quadro_itens.filter(i => i.feito).length, p = tot ? Math.round(ok * 100 / tot) : 0;
+      return `<button class="qcard" onclick="go('detalhe','${q.id}')">
+        <div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(q.identificacao)}</h3><span class="pill ${p === 100 ? 'ok' : ''}">${p === 100 ? 'Concluído' : 'Em andamento'}</span></div>
+        <div class="meta">${esc([q.cliente, q.obra].filter(Boolean).join(' – ') || 'Sem cliente/obra')}<br>Montador: ${esc(q.montador?.nome || '—')} · Montado em ${fmtDia(q.data_montagem) || '—'}</div>
+        <div class="prog"><span style="width:${p}%"></span></div>
+        <div class="meta" style="margin:6px 0 0">${ok} de ${tot} itens (${p}%)</div></button>`;
+    }).join('') : '<p class="muted">Nenhum quadro encontrado. Cadastre o primeiro em “Novo quadro”.</p>';
+  };
+  $('#q').oninput = draw; draw();
+}
+
+/* ---------- campos de características ---------- */
+const CAMPOS = [
+  ['identificacao', 'Identificação do quadro *', 'text'],
+  ['cliente', 'Cliente', 'text'],
+  ['obra', 'Obra / local', 'text'],
+  ['tipo', 'Tipo de medição', 'text'],
+  ['qtd_medidores', 'Nº de medidores', 'number'],
+  ['fases', 'Fases', 'text'],
+  ['tensao', 'Tensão', 'text'],
+  ['disjuntor_geral', 'Disjuntor geral', 'text'],
+  ['barramento', 'Barramento', 'text'],
+  ['grau_protecao', 'Grau de proteção (IP)', 'text'],
+  ['data_montagem', 'Data da montagem', 'date']
+];
+const camposHTML = q => CAMPOS.map(([k, l, t]) =>
+  `<label class="f">${l}<input type="${t}" data-k="${k}" value="${esc(q?.[k] ?? '')}" ${k === 'identificacao' ? 'required' : ''}></label>`).join('') +
+  `<label class="f">Montador responsável<select data-k="montador_id">${opts(equipe.montadores, q?.montador_id)}</select></label>
+   <label class="f">Responsável geral<select data-k="responsavel_id">${opts(equipe.responsaveis, q?.responsavel_id)}</select></label>
+   <label class="f wide">Observações<textarea data-k="observacoes">${esc(q?.observacoes ?? '')}</textarea></label>`;
+const lerCampos = root => {
+  const o = {};
+  $$('[data-k]', root).forEach(el => { o[el.dataset.k] = el.value === '' ? null : (el.type === 'number' ? Number(el.value) : el.value); });
+  return o;
+};
+
+/* ---------- novo quadro ---------- */
+async function vNovo() {
+  await loadEquipe();
+  const v = $('#view');
+  v.innerHTML = `<div class="bar"><h2>Novo quadro</h2></div>
+    <form class="card" id="nf"><div class="fields">${camposHTML(null)}</div>
+    <p class="muted">O checklist padrão será aplicado automaticamente ao salvar.</p>
+    <button class="btn">Criar quadro e abrir checklist</button></form>`;
+  $('#nf').onsubmit = async e => {
+    e.preventDefault();
+    const dados = lerCampos($('#nf')); dados.criado_por = user.email;
+    const { data: q, error } = await sb.from('quadros').insert(dados).select().single();
+    if (error) return toast(error.message, true);
+    const { data: modelo } = await sb.from('checklist_modelo').select('*').eq('ativo', true).order('ordem');
+    if (modelo?.length) {
+      const { error: e2 } = await sb.from('quadro_itens').insert(modelo.map(m => ({ quadro_id: q.id, categoria: m.categoria, descricao: m.descricao, ordem: m.ordem })));
+      if (e2) toast(e2.message, true);
+    }
+    toast('Quadro criado'); go('detalhe', q.id);
+  };
+}
+
+/* ---------- detalhe: características + checklist + arquivos ---------- */
+async function vDetalhe(id) {
+  await loadEquipe();
+  const v = $('#view');
+  v.innerHTML = '<p class="muted">Carregando…</p>';
+  const [{ data: q, error }, { data: itens }, { data: arqs }] = await Promise.all([
+    sb.from('quadros').select('*').eq('id', id).single(),
+    sb.from('quadro_itens').select('*').eq('quadro_id', id).order('ordem').order('descricao'),
+    sb.from('quadro_arquivos').select('*').eq('quadro_id', id).order('criado_em')
+  ]);
+  if (error) { v.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
+  let lista = itens || [];
+
+  v.innerHTML = `
+    <div class="bar"><div><button class="btn alt sm" onclick="go('quadros')">‹ Voltar</button></div>
+      <button class="btn del sm" id="delq">Excluir quadro</button></div>
+    <h2 style="font-size:32px;margin-bottom:12px">${esc(q.identificacao)}</h2>
+    <div class="card"><h3 style="margin-bottom:12px">Características <span class="muted" style="font:500 14px Barlow">· salva ao alterar</span></h3>
+      <div class="fields" id="car">${camposHTML(q)}</div></div>
+
+    <div class="sticky-prog"><div class="line"><b id="pct">0%</b><div class="prog" style="flex:1"><span id="pbar" style="width:0"></span></div><span class="pill" id="st"></span></div></div>
+    <div id="chk"></div>
+
+    <div class="card" style="margin-top:28px"><h3>Fotos e diagrama</h3>
+      <div class="drop" style="margin-top:10px">
+        <label class="btn">+ Fotos<input type="file" id="upf" accept="image/*" multiple></label>
+        <label class="btn alt">+ PDF do diagrama<input type="file" id="upp" accept="application/pdf" multiple></label>
+      </div><div class="files" id="files"></div></div>`;
+
+  // salvar características automaticamente
+  $('#car').addEventListener('change', async e => {
+    const el = e.target.closest('[data-k]'); if (!el) return;
+    const val = el.value === '' ? null : (el.type === 'number' ? Number(el.value) : el.value);
+    if (el.dataset.k === 'identificacao' && !val) return toast('Informe a identificação', true);
+    const { error } = await sb.from('quadros').update({ [el.dataset.k]: val, atualizado_em: new Date().toISOString() }).eq('id', id);
+    error ? toast(error.message, true) : toast('Salvo');
+  });
+
+  // checklist
+  const desenhaChk = () => {
+    const cats = [...new Set(lista.map(i => i.categoria))];
+    $('#chk').innerHTML = cats.map(c => {
+      const its = lista.filter(i => i.categoria === c), ok = its.filter(i => i.feito).length;
+      return `<div class="cat"><h3>${esc(c)}<small>${ok}/${its.length}</small></h3>` + its.map(i =>
+        `<button class="item ${i.feito ? 'done' : ''}" data-id="${i.id}" role="checkbox" aria-checked="${i.feito}">
+          <span class="sw"></span><span class="t">${esc(i.descricao)}</span>
+          <span class="when">${i.feito ? esc(fmtData(i.feito_em)) + '<br>' + esc((i.feito_por || '').split('@')[0]) : ''}</span></button>`).join('') + '</div>';
+    }).join('') || '<p class="muted">Este quadro não tem itens. Cadastre itens em “Checklist padrão”.</p>';
+    const tot = lista.length, ok = lista.filter(i => i.feito).length, p = tot ? Math.round(ok * 100 / tot) : 0;
+    $('#pct').textContent = p + '%'; $('#pbar').style.width = p + '%';
+    $('#st').textContent = p === 100 ? 'Concluído' : 'Em andamento'; $('#st').className = 'pill' + (p === 100 ? ' ok' : '');
+    return p;
+  };
+  desenhaChk();
+
+  $('#chk').addEventListener('click', async e => {
+    const b = e.target.closest('.item'); if (!b) return;
+    const it = lista.find(i => i.id === b.dataset.id);
+    const novo = !it.feito, antes = { ...it };
+    it.feito = novo; it.feito_em = novo ? new Date().toISOString() : null; it.feito_por = novo ? user.email : null;
+    const p = desenhaChk();                       // atualiza na hora
+    const { error } = await sb.from('quadro_itens').update({ feito: it.feito, feito_em: it.feito_em, feito_por: it.feito_por }).eq('id', it.id);
+    if (error) { Object.assign(it, antes); desenhaChk(); return toast('Não salvou: ' + error.message, true); }
+    await sb.from('quadros').update({ status: p === 100 ? 'Concluído' : 'Em andamento', atualizado_em: new Date().toISOString() }).eq('id', id);
+    toast(novo ? 'Item conferido e salvo' : 'Item desmarcado e salvo');
+  });
+
+  // arquivos
+  let arquivos = arqs || [];
+  const desenhaArq = async () => {
+    const box = $('#files');
+    if (!arquivos.length) { box.innerHTML = '<p class="muted">Nenhum arquivo enviado ainda.</p>'; return; }
+    const { data: urls } = await sb.storage.from('quadros').createSignedUrls(arquivos.map(a => a.path), 3600);
+    const mapa = Object.fromEntries((urls || []).map(u => [u.path, u.signedUrl]));
+    box.innerHTML = arquivos.map(a => `<div class="file">
+      ${a.tipo === 'foto' ? `<img src="${mapa[a.path] || ''}" alt="${esc(a.nome)}" data-open="${mapa[a.path] || ''}">`
+        : `<div class="pdf" data-pdf="${mapa[a.path] || ''}">PDF</div>`}
+      <div class="cap" title="${esc(a.nome)}">${esc(a.nome)}</div>
+      <button class="x" data-del="${a.id}" aria-label="Remover arquivo">×</button></div>`).join('');
+  };
+  desenhaArq();
+  $('#files').addEventListener('click', async e => {
+    const t = e.target;
+    if (t.dataset.open) { const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = `<img src="${t.dataset.open}">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); }
+    if (t.dataset.pdf) window.open(t.dataset.pdf, '_blank');
+    if (t.dataset.del && confirm('Remover este arquivo?')) {
+      const a = arquivos.find(x => x.id === t.dataset.del);
+      await sb.storage.from('quadros').remove([a.path]);
+      const { error } = await sb.from('quadro_arquivos').delete().eq('id', a.id);
+      if (error) return toast(error.message, true);
+      arquivos = arquivos.filter(x => x.id !== a.id); desenhaArq(); toast('Arquivo removido');
+    }
+  });
+  const enviar = tipo => async e => {
+    const fs = [...e.target.files]; if (!fs.length) return;
+    toast('Enviando…');
+    for (const f of fs) {
+      const path = `${id}/${Date.now()}_${f.name.replace(/[^\w.\-]+/g, '_')}`;
+      const up = await sb.storage.from('quadros').upload(path, f, { contentType: f.type });
+      if (up.error) { toast(up.error.message, true); continue; }
+      const { data, error } = await sb.from('quadro_arquivos').insert({ quadro_id: id, tipo, nome: f.name, path }).select().single();
+      if (error) toast(error.message, true); else arquivos.push(data);
+    }
+    e.target.value = ''; desenhaArq(); toast('Arquivos salvos');
+  };
+  $('#upf').onchange = enviar('foto'); $('#upp').onchange = enviar('pdf');
+
+  $('#delq').onclick = async () => {
+    if (!confirm('Excluir este quadro, o checklist e os arquivos? Não dá para desfazer.')) return;
+    if (arquivos.length) await sb.storage.from('quadros').remove(arquivos.map(a => a.path));
+    const { error } = await sb.from('quadros').delete().eq('id', id);
+    error ? toast(error.message, true) : (toast('Quadro excluído'), go('quadros'));
+  };
+}
+
+/* ---------- equipe ---------- */
+async function vEquipe() {
+  await loadEquipe();
+  const bloco = (titulo, tabela, lista) => `<div class="card"><h3 style="margin-bottom:12px">${titulo}</h3>
+    <form class="add" data-add="${tabela}"><input type="text" placeholder="Nome" required><button class="btn">Adicionar</button></form>
+    ${lista.map(p => `<div class="row ${p.ativo ? '' : 'off'}"><span class="n">${esc(p.nome)}</span>
+      <button class="btn alt sm" data-ren="${tabela}:${p.id}">Renomear</button>
+      <button class="btn alt sm" data-tog="${tabela}:${p.id}:${p.ativo}">${p.ativo ? 'Desativar' : 'Reativar'}</button></div>`).join('') || '<p class="muted">Ninguém cadastrado.</p>'}</div>`;
+  $('#view').innerHTML = `<div class="bar"><h2>Equipe</h2></div>
+    <p class="muted" style="margin-top:-8px">Quem estiver aqui aparece nas listas de cada quadro. Desativar esconde a pessoa das novas escolhas, mas mantém o histórico dos quadros antigos.</p>
+    <div class="grid g2">${bloco('Montadores', 'montadores', equipe.montadores)}${bloco('Responsáveis gerais', 'responsaveis', equipe.responsaveis)}</div>`;
+  $$('[data-add]').forEach(f => f.onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.from(f.dataset.add).insert({ nome: $('input', f).value.trim() });
+    error ? toast(error.message, true) : vEquipe();
+  });
+  $$('[data-tog]').forEach(b => b.onclick = async () => {
+    const [t, id, at] = b.dataset.tog.split(':');
+    await sb.from(t).update({ ativo: at !== 'true' }).eq('id', id); vEquipe();
+  });
+  $$('[data-ren]').forEach(b => b.onclick = async () => {
+    const [t, id] = b.dataset.ren.split(':');
+    const atual = equipe[t].find(x => x.id === id).nome;
+    const n = prompt('Novo nome:', atual); if (!n || n.trim() === atual) return;
+    await sb.from(t).update({ nome: n.trim() }).eq('id', id); vEquipe();
+  });
+}
+
+/* ---------- checklist padrão ---------- */
+async function vModelo() {
+  const { data } = await sb.from('checklist_modelo').select('*').order('ordem');
+  const lista = data || [], cats = [...new Set(lista.map(i => i.categoria))];
+  $('#view').innerHTML = `<div class="bar"><h2>Checklist padrão</h2></div>
+    <p class="muted" style="margin-top:-8px">Estes itens são copiados para cada quadro novo. Mudanças aqui não alteram quadros já criados.</p>
+    <form class="card" id="mf"><div class="fields">
+      <label class="f">Categoria<input type="text" id="mc" list="cats" required></label>
+      <label class="f wide">Item a conferir<input type="text" id="md" required></label></div>
+      <datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+      <br><button class="btn">Adicionar item</button></form>
+    ${cats.map(c => `<div class="cat"><h3>${esc(c)}</h3>` + lista.filter(i => i.categoria === c).map(i =>
+      `<div class="row ${i.ativo ? '' : 'off'}"><span class="n">${esc(i.descricao)}</span>
+        <button class="btn alt sm" data-mt="${i.id}:${i.ativo}">${i.ativo ? 'Desativar' : 'Reativar'}</button></div>`).join('') + '</div>').join('')}`;
+  $('#mf').onsubmit = async e => {
+    e.preventDefault();
+    const ordem = (lista.reduce((m, i) => Math.max(m, i.ordem), 0)) + 10;
+    const { error } = await sb.from('checklist_modelo').insert({ categoria: $('#mc').value.trim(), descricao: $('#md').value.trim(), ordem });
+    error ? toast(error.message, true) : vModelo();
+  };
+  $$('[data-mt]').forEach(b => b.onclick = async () => {
+    const [id, at] = b.dataset.mt.split(':');
+    await sb.from('checklist_modelo').update({ ativo: at !== 'true' }).eq('id', id); vModelo();
+  });
+}
+
+init();
+</script>
+</body>
+</html>
