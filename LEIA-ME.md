@@ -7,6 +7,7 @@ Sistema em um único arquivo (`index.html`) + banco no Supabase. Não precisa de
 1. Crie um projeto em https://supabase.com.
 2. Vá em **SQL Editor**, cole todo o conteúdo de `supabase.sql` e clique em **Run**.
    Isso cria as tabelas, as regras de segurança, o armazenamento privado (`quadros`) e o checklist inicial.
+   Se o banco já foi criado antes desta alteração, execute também `migracao-remover-campos-identificacao.sql` no SQL Editor para remover os campos antigos.
 3. Vá em **Authentication → Users → Add user → Create new user**:
    - E-mail: use o endereço da pessoa responsável pelo sistema.
    - Senha: defina uma senha forte e exclusiva.
